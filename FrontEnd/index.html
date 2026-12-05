@@ -1,0 +1,450 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#4b233b">
+
+  <title>Élan Studio | Salon Services</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <a class="brand" href="#">
+        <span class="brand-icon">É</span>
+
+        <span>
+          <strong>Élan Studio</strong>
+          <small>BEAUTY & WELLNESS</small>
+        </span>
+      </a>
+
+      <div class="side-caption">SALON MANAGEMENT</div>
+
+      <a class="nav-item active" href="#dashboard">
+        <span>◈</span> Dashboard
+      </a>
+
+      <a class="nav-item" href="#services">
+        <span>✧</span> Salon services
+      </a>
+
+      <div class="sidebar-promo">
+        <div class="promo-flower">✿</div>
+
+        <strong>Beauty is a ritual.</strong>
+
+        <p>
+          Manage your services, specialists and pricing
+          in one beautiful place.
+        </p>
+      </div>
+
+      <div class="side-footer">
+        ÉLAN STUDIO <span>·</span> ADMIN PANEL
+        <br>
+        <small>Spring Boot + MySQL</small>
+      </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+      <!-- HEADER -->
+      <header class="header" id="dashboard">
+
+        <div>
+          <div class="breadcrumb">
+            WORKSPACE <span>/</span> OVERVIEW
+          </div>
+
+          <h1>Salon dashboard</h1>
+
+          <p class="subheading">
+            A little organisation. A lot of beauty.
+          </p>
+        </div>
+
+        <div class="header-actions">
+
+          <div class="api-status">
+            <i id="statusDot" class="status-dot pending"></i>
+            <span id="statusText">Connecting…</span>
+          </div>
+
+          <button class="button primary" id="addServiceBtn">
+            <span>＋</span> Add service
+          </button>
+
+        </div>
+
+      </header>
+
+
+      <!-- DASHBOARD STATISTICS -->
+      <section class="stats-grid">
+
+        <article class="stat-card stat-feature">
+
+          <div class="stat-label">
+            Total services
+            <span class="stat-symbol">✧</span>
+          </div>
+
+          <div class="stat-number" id="totalServices">0</div>
+
+          <div class="stat-note">
+            Services in your collection
+          </div>
+
+        </article>
+
+
+        <article class="stat-card">
+
+          <div class="stat-label">
+            Available now
+            <span class="stat-symbol green">✓</span>
+          </div>
+
+          <div class="stat-number" id="availableServices">0</div>
+
+          <div class="stat-note">
+            Ready to be booked
+          </div>
+
+        </article>
+
+
+        <article class="stat-card">
+
+          <div class="stat-label">
+            Unavailable
+            <span class="stat-symbol rose">Ⅱ</span>
+          </div>
+
+          <div class="stat-number" id="unavailableServices">0</div>
+
+          <div class="stat-note">
+            Currently not offered
+          </div>
+
+        </article>
+
+
+        <article class="stat-card">
+
+          <div class="stat-label">
+            Average price
+            <span class="stat-symbol gold">₹</span>
+          </div>
+
+          <div class="stat-number" id="averagePrice">₹0</div>
+
+          <div class="stat-note">
+            Across all salon services
+          </div>
+
+        </article>
+
+      </section>
+
+
+      <!-- SALON SERVICES -->
+      <section class="panel" id="services">
+
+        <div class="panel-heading">
+
+          <div>
+            <div class="section-kicker">YOUR CATALOGUE</div>
+
+            <h2>Salon services</h2>
+
+            <p class="panel-sub">
+              Manage every treatment, specialist and service price.
+            </p>
+          </div>
+
+          <button class="button soft" id="refreshBtn">
+            ↻ Refresh
+          </button>
+
+        </div>
+
+
+        <!-- SEARCH AND FILTERS -->
+        <div class="toolbar">
+
+          <label class="search">
+            <span>⌕</span>
+
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="Search service, category or specialist…"
+            >
+          </label>
+
+
+          <select id="categoryFilter" aria-label="Filter by category">
+            <option value="">All categories</option>
+          </select>
+
+
+          <select id="availabilityFilter" aria-label="Filter by availability">
+            <option value="">All availability</option>
+            <option value="true">Available</option>
+            <option value="false">Unavailable</option>
+          </select>
+
+
+          <select id="sortFilter" aria-label="Sort services">
+            <option value="name-asc">Name: A to Z</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+            <option value="duration-asc">Shortest duration</option>
+          </select>
+
+        </div>
+
+
+        <!-- ALERT MESSAGE -->
+        <div id="alertBox" class="alert hidden" role="status"></div>
+
+
+        <!-- SERVICES TABLE -->
+        <div class="table-container">
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>SERVICE</th>
+                <th>CATEGORY</th>
+                <th>SPECIALIST</th>
+                <th>DURATION</th>
+                <th>FOR</th>
+                <th>PRICE</th>
+                <th>STATUS</th>
+                <th class="actions-heading">ACTIONS</th>
+              </tr>
+            </thead>
+
+            <tbody id="serviceTableBody">
+
+              <tr>
+                <td colspan="8" class="empty">
+                  Loading salon services…
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+
+        <div class="table-bottom">
+          <span id="recordCount">Showing 0 services</span>
+          <span>Live data from your Spring Boot API</span>
+        </div>
+
+      </section>
+
+
+      <!-- FOOTER -->
+      <footer>
+        Élan Studio <span>✦</span>
+        Beauty Salon Management System
+      </footer>
+
+    </main>
+
+  </div>
+
+
+  <!-- ADD / EDIT SERVICE MODAL -->
+  <div class="modal-overlay hidden" id="modalOverlay">
+
+    <section
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+    >
+
+      <div class="modal-top">
+
+        <div>
+          <div class="section-kicker">SERVICE INFORMATION</div>
+
+          <h2 id="modalTitle">Add salon service</h2>
+
+          <p class="panel-sub">
+            Fill in the details below to update your catalogue.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          class="close-button"
+          id="closeModalBtn"
+          aria-label="Close"
+        >
+          ×
+        </button>
+
+      </div>
+
+
+      <!-- SERVICE FORM -->
+      <form id="serviceForm">
+
+        <input type="hidden" id="serviceId">
+
+        <div class="form-grid">
+
+
+          <label class="field wide">
+            Service name <b>*</b>
+
+            <input
+              id="serviceName"
+              type="text"
+              maxlength="100"
+              placeholder="e.g. Signature haircut"
+              required
+            >
+          </label>
+
+
+          <label class="field">
+            Service category <b>*</b>
+
+            <select id="serviceCategory" required>
+              <option value="">Select category</option>
+              <option>Hair</option>
+              <option>Hair Care</option>
+              <option>Skin Care</option>
+              <option>Makeup</option>
+              <option>Nails</option>
+              <option>Spa & Wellness</option>
+              <option>Bridal</option>
+              <option>Other</option>
+            </select>
+          </label>
+
+
+          <label class="field">
+            Specialist name <b>*</b>
+
+            <input
+              id="specialistName"
+              type="text"
+              maxlength="100"
+              placeholder="e.g. Anjali"
+              required
+            >
+          </label>
+
+
+          <label class="field">
+            Service price (₹) <b>*</b>
+
+            <input
+              id="servicePrice"
+              type="number"
+              min="0.01"
+              step="0.01"
+              placeholder="0.00"
+              required
+            >
+          </label>
+
+
+          <label class="field">
+            Duration (minutes) <b>*</b>
+
+            <input
+              id="durationMinutes"
+              type="number"
+              min="1"
+              step="1"
+              placeholder="e.g. 45"
+              required
+            >
+          </label>
+
+
+          <label class="field">
+            Gender category <b>*</b>
+
+            <select id="genderCategory" required>
+              <option value="">Select category</option>
+              <option>Female</option>
+              <option>Male</option>
+              <option>Unisex</option>
+              <option>All</option>
+            </select>
+          </label>
+
+
+          <label class="field">
+            Availability <b>*</b>
+
+            <select id="isAvailable" required>
+              <option value="true">Available</option>
+              <option value="false">Unavailable</option>
+            </select>
+          </label>
+
+        </div>
+
+
+        <div class="modal-actions">
+
+          <button
+            type="button"
+            class="button soft"
+            id="cancelBtn"
+          >
+            Cancel
+          </button>
+
+          <button
+            type="submit"
+            class="button primary"
+            id="saveBtn"
+          >
+            Save service
+          </button>
+
+        </div>
+
+      </form>
+
+    </section>
+
+  </div>
+
+
+  <script src="script.js"></script>
+
+</body>
+</html>
